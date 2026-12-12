@@ -1,0 +1,5 @@
+resume-details.json
+resume-details.tmp
+*.tmp
+.vscode/
+__pycache__/

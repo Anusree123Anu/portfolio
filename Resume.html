@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Resume – Anusree P Nair</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Poppins Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Main Stylesheet (reuses shared navbar, fonts, colors, and responsive styles) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 4rem;
+            background:
+                radial-gradient(
+                    circle at 80% 45%,
+                    rgba(23, 104, 49, 0.16),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    135deg,
+                    #030504 0%,
+                    #07100a 48%,
+                    #030504 100%
+                );
+        }
+
+        .resume-box {
+            width: 100%;
+            max-width: 820px;
+            background: #0b0f0c;
+            border: 1px solid rgba(48, 180, 87, 0.16);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .changes-section {
+            width: 100%;
+            max-width: 820px;
+            margin-bottom: 24px;
+            padding: 28px 40px;
+            background: #0b0f0c;
+            border: 1px solid rgba(48, 180, 87, 0.16);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            text-align: left;
+        }
+
+        .changes-section h2 {
+            margin: 0 0 20px;
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .changes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .change-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .change-field label {
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .change-field textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px 14px;
+            background: #050806;
+            border: 1px solid #252b27;
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .change-field textarea:focus {
+            border-color: #30b457;
+            box-shadow: 0 0 0 2px rgba(48, 180, 87, 0.08);
+        }
+
+        .change-field input,
+        .change-field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #050806;
+            border: 1px solid #252b27;
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .change-field input {
+            min-height: 46px;
+        }
+
+        .resume-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .resume-form label {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .resume-form textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 14px 16px;
+            background: #050806;
+            border: 1px solid #252b27;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .resume-form textarea::placeholder {
+            color: #777d79;
+        }
+
+        .resume-form textarea:focus {
+            border-color: #30b457;
+            box-shadow: 0 0 0 2px rgba(48, 180, 87, 0.08);
+        }
+
+        .generate-btn,
+        .download-btn {
+            align-self: flex-start;
+            padding: 12px 28px;
+            background: #30b457;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .generate-btn:hover,
+        .download-btn:hover {
+            background: #249443;
+            transform: translateY(-2px);
+        }
+
+        .add-details-btn {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: #30b457;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .add-details-btn:hover {
+            background: #249443;
+            transform: translateY(-2px);
+        }
+
+        .details-status {
+            min-height: 20px;
+            margin: 12px 0 0;
+            color: #8fd9a5;
+            font-size: 0.84rem;
+        }
+
+        .details-status.error {
+            color: #ff7b7b;
+        }
+
+        .generated-resume-wrapper {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(48, 180, 87, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .generated-resume {
+            width: 100%;
+            min-height: 280px;
+            padding: 20px;
+            background: #050806;
+            border: 1px solid #252b27;
+            border-radius: 6px;
+            color: #dce4df;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+
+        .resume-placeholder {
+            color: #777d79;
+        }
+
+        .alignment-banner {
+            display: none;
+            font-size: 0.82rem;
+            color: #8fd9a5;
+            background: rgba(48, 180, 87, 0.10);
+            border: 1px solid rgba(48, 180, 87, 0.24);
+            border-radius: 6px;
+            padding: 10px 14px;
+            line-height: 1.5;
+        }
+
+        .alignment-banner.visible {
+            display: block;
+        }
+
+        .alignment-banner strong {
+            color: #ffffff;
+        }
+
+        .form-error {
+            color: #ff7b7b;
+            font-size: 0.84rem;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        /* ============================================================
+           GENERATED RESUME SHEET (ALIGNED WITH RESUME 1.PDF)
+           ============================================================ */
+
+        .resume-sheet {
+            background: #ffffff;
+            color: #111111;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100%;
+            max-width: 794px;
+            margin: 0 auto;
+            padding: 34px 42px;
+            border-radius: 4px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            line-height: 1.36;
+            text-align: left;
+        }
+
+        .rs-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .rs-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111111;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+        }
+
+        .rs-tagline {
+            font-size: 12px;
+            color: #222222;
+            margin-bottom: 3px;
+        }
+
+        .rs-contact {
+            font-size: 11.2px;
+            color: #222222;
+            line-height: 1.4;
+        }
+
+        .rs-section {
+            margin-top: 10px;
+        }
+
+        .rs-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f4e79;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 1.5px solid #1f4e79;
+            padding-bottom: 2px;
+            margin-bottom: 6px;
+        }
+
+        .rs-summary {
+            font-size: 11.4px;
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+
+        .rs-skill-line {
+            font-size: 11.4px;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 2.5px;
+        }
+
+        .rs-entry {
+            margin-bottom: 7px;
+        }
+
+        .rs-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .rs-entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 11.6px;
+            color: #111111;
+        }
+
+        .rs-entry-title {
+            font-weight: 700;
+        }
+
+        .rs-entry-meta {
+            font-size: 11.2px;
+            color: #222222;
+            white-space: nowrap;
+        }
+
+        .rs-entry-sub {
+            font-size: 11.2px;
+            color: #1a1a1a;
+            margin-top: 1px;
+            margin-bottom: 2px;
+        }
+
+        .rs-bullets {
+            margin: 2px 0 0 18px;
+            padding: 0;
+            list-style-type: disc;
+        }
+
+        .rs-bullets li {
+            font-size: 11.2px;
+            color: #1a1a1a;
+            line-height: 1.38;
+            margin-bottom: 2px;
+        }
+
+        .rs-cert-org {
+            font-size: 11.2px;
+            color: #1a1a1a;
+            margin-left: 10px;
+        }
+
+        .rs-cert-note {
+            font-size: 11px;
+            font-style: italic;
+            color: #222222;
+            margin-left: 10px;
+        }
+
+        @page {
+            size: A4;
+            margin: 0.4in 0.5in;
+        }
+
+        @media print {
+            .navbar,
+            .changes-section,
+            .resume-form,
+            .alignment-banner,
+            .download-btn,
+            footer {
+                display: none !important;
+            }
+
+            body,
+            main,
+            .resume-box,
+            .generated-resume-wrapper,
+            .generated-resume {
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .resume-sheet {
+                box-shadow: none !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            main {
+                padding: 3.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 2.5rem 1.2rem;
+            }
+
+            .changes-section,
+            .resume-box {
+                padding: 24px;
+            }
+
+            .changes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rs-entry-head {
+                flex-wrap: wrap;
+                gap: 2px 10px;
+            }
+
+            .generate-btn,
+            .download-btn {
+                width: 100%;
+            }
+
+            .entry-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nav-container h1 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-links a.active {
+            color: #ffffff;
+            background: rgba(35, 180, 82, 0.12);
+        }
+
+        .entry-section {
+            margin-top: 22px;
+        }
+
+        .entry-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .entry-section-heading h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 1.05rem;
+        }
+
+        .entry-card {
+            margin-bottom: 14px;
+            padding: 18px;
+            background: rgba(5, 8, 6, 0.72);
+            border: 1px solid #252b27;
+            border-radius: 8px;
+        }
+
+        .entry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .entry-card-header span {
+            color: #8fd9a5;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .entry-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .entry-fields .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .entry-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .small-action-btn,
+        .remove-entry-btn {
+            border: none;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .small-action-btn {
+            padding: 9px 16px;
+            background: rgba(48, 180, 87, 0.16);
+            color: #8fd9a5;
+            border: 1px solid rgba(48, 180, 87, 0.28);
+        }
+
+        .remove-entry-btn {
+            padding: 7px 10px;
+            background: transparent;
+            color: #ff8d8d;
+            border: 1px solid rgba(255, 125, 125, 0.35);
+        }
+
+        .small-action-btn:hover,
+        .remove-entry-btn:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+         ============================================================ -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <h1><a href="index.html">ANUSREE P NAIR</a></h1>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="Education.html">Educational Background</a>
+                </li>
+
+                <li>
+                    <a href="skills.html">Skills</a>
+                </li>
+
+                <li>
+                    <a href="Internship.html">Experience/Internships</a>
+                </li>
+
+                <li>
+                    <a href="Projects.html">Projects</a>
+                </li>
+
+                <li>
+                    <a href="Resume.html" class="active">Resume</a>
+                </li>
+
+                <li>
+                    <a href="Contact.html">Contact me</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <main>
+
+        <section class="changes-section">
+            <h2>Changes to be made in the resume</h2>
+
+            <div class="change-field">
+                <label for="technicalSkills">Technical Skills</label>
+                <textarea id="technicalSkills" name="technicalSkills" rows="4" placeholder="Enter technical skills, tools, programming languages, and other competencies..."></textarea>
+            </div>
+
+            <div class="entry-section">
+                <div class="entry-section-heading">
+                    <h3>Projects</h3>
+                    <button type="button" class="small-action-btn" data-add-section="projects">+ Add Project</button>
+                </div>
+                <div id="projectsEntries" class="entry-list"></div>
+            </div>
+
+            <div class="entry-section">
+                <div class="entry-section-heading">
+                    <h3>Certifications</h3>
+                    <button type="button" class="small-action-btn" data-add-section="certifications">+ Add Certification</button>
+                </div>
+                <div id="certificationsEntries" class="entry-list"></div>
+            </div>
+
+            <div class="entry-section">
+                <div class="entry-section-heading">
+                    <h3>Work Experience / Internship</h3>
+                    <button type="button" class="small-action-btn" data-add-section="workExperience">+ Add Experience</button>
+                </div>
+                <div id="workExperienceEntries" class="entry-list"></div>
+            </div>
+
+            <div class="entry-section">
+                <div class="entry-section-heading">
+                    <h3>Education</h3>
+                    <button type="button" class="small-action-btn" data-add-section="education">+ Add Education</button>
+                </div>
+                <div id="educationEntries" class="entry-list"></div>
+            </div>
+
+            <div class="entry-actions">
+                <button type="button" id="addDetailsBtn" class="add-details-btn">Add Details</button>
+            </div>
+            <p id="detailsStatus" class="details-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="resume-box">
+
+            <form class="resume-form">
+
+                <label for="jobDescription">Enter the job description</label>
+
+                <textarea
+                    id="jobDescription"
+                    name="jobDescription"
+                    placeholder="Enter the job description..."
+                ></textarea>
+
+                <p id="jdError" class="form-error">Please enter a job description before generating the resume.</p>
+
+                <button type="button" id="generateBtn" class="generate-btn">
+                    Generate
+                </button>
+
+            </form>
+
+            <div class="generated-resume-wrapper">
+
+                <div id="alignmentBanner" class="alignment-banner"></div>
+
+                <div id="generatedResume" class="generated-resume">
+                    <p class="resume-placeholder">Generated resume will appear here...</p>
+                </div>
+
+                <button type="button" id="downloadResumeBtn" class="download-btn">
+                    Download resume
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- Footer Heading -->
+
+            <div class="footer-heading">
+
+                <h2>Contact Me</h2>
+
+                <p>Feel free to get in touch with me.</p>
+
+            </div>
+
+
+            <!-- Contact Items -->
+
+            <div class="footer-contact">
+
+
+                <!-- Address -->
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <h3>Address</h3>
+
+                        <p>
+
+                            Karottel House<br />
+
+                            Kumaranalloor P O, Kottayam<br />
+
+                            686016
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <div>
+
+                        <h3>Email</h3>
+
+                        <p>anusreekarottel@gmail.com</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <div>
+
+                        <h3>Phone</h3>
+
+                        <p>+91 8590327216</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Copyright -->
+
+            <div class="footer-bottom">
+
+                <p>&copy; 2026 Anusree P Nair. All Rights Reserved.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        /* ============================================================
+           VERIFIED PROFILE DATA POOL (FROM RESUME 1.PDF & PORTFOLIO)
+           ============================================================ */
+
+        const BASE_PROFILE = {
+            name: "ANUSREE P NAIR",
+            contactLines: [
+                "Kumaranalloor, Kottayam, Kerala | anusreekarottel@gmail.com |",
+                "+91 8590327216 | linkedin.com/in/anusree-pnair | github.com/Anusree123Anu |",
+                "anusree123anu.github.io/portfolio/"
+            ],
+            skillPool: {
+                programming: [
+                    { label: "Python", aliases: ["python", "scripting", "automation"] },
+                    { label: "C", aliases: ["c", "c programming", "procedural"] },
+                    { label: "C#", aliases: ["c#", "c sharp", "csharp", "dotnet", ".net"] },
+                    { label: "JavaScript", aliases: ["javascript", "js", "ecmascript", "es6"] },
+                    { label: "Java (basics)", aliases: ["java"] }
+                ],
+                webBackend: [
+                    { label: "HTML5", aliases: ["html", "html5", "markup"] },
+                    { label: "CSS3", aliases: ["css", "css3", "styling", "responsive"] },
+                    { label: "JavaScript", aliases: ["javascript", "js", "dom", "frontend", "front-end"] },
+                    { label: "Node.js", aliases: ["node", "nodejs", "node.js", "backend", "back-end", "server"] },
+                    { label: "Express.js", aliases: ["express", "expressjs", "express.js", "rest", "api"], optional: true },
+                    { label: "MongoDB", aliases: ["mongodb", "mongo", "nosql", "database", "mongoose"] },
+                    { label: "SQL / PostgreSQL", aliases: ["sql", "postgres", "postgresql", "mysql", "rdbms", "database"], optional: true },
+                    { label: "Responsive Web Design", aliases: ["responsive", "mobile", "ui", "ux", "frontend", "layout"] },
+                    { label: "Role-Based Authentication", aliases: ["auth", "authentication", "authorization", "rbac", "role", "security", "access control"] }
+                ],
+                toolsPlatforms: [
+                    { label: "Git", aliases: ["git", "version control"] },
+                    { label: "GitHub", aliases: ["github", "version control", "ci/cd"] },
+                    { label: "GitHub Pages", aliases: ["github pages", "deploy", "deployment", "hosting"] },
+                    { label: "Netlify", aliases: ["netlify", "deploy", "deployment", "hosting"] },
+                    { label: "Kali Linux (Linux)", aliases: ["kali", "linux", "unix", "bash", "shell", "security"] },
+                    { label: "OpenCV", aliases: ["opencv", "computer vision", "image processing", "vision"], optional: true }
+                ],
+                coreConcepts: [
+                    { label: "Object-Oriented Programming (OOP)", aliases: ["oop", "object-oriented", "object oriented", "class", "modular"] },
+                    { label: "SDLC", aliases: ["sdlc", "software development life cycle", "lifecycle", "testing", "qa", "debugging"] },
+                    { label: "Agile Methodology", aliases: ["agile", "scrum", "sprint", "iterative", "kanban"] },
+                    { label: "RESTful Web Workflows", aliases: ["rest", "api", "endpoint", "backend", "web services"], optional: true },
+                    { label: "AI/ML Fundamentals", aliases: ["ai", "ml", "artificial intelligence", "machine learning", "model", "data analysis"] },
+                    { label: "Cybersecurity Fundamentals", aliases: ["cyber", "security", "threat", "vulnerability", "network security", "infosec"] }
+                ],
+                softSkills: [
+                    { label: "Team Leadership", aliases: ["lead", "leader", "leadership", "coordinate", "ownership", "mentor"] },
+                    { label: "Communication", aliases: ["communication", "communicate", "stakeholder", "documentation", "present"] },
+                    { label: "Team Collaboration", aliases: ["collaborate", "collaboration", "collaborative", "team", "cross-functional", "teamwork", "agile"] },
+                    { label: "Problem-Solving", aliases: ["problem", "analytical", "debug", "troubleshoot", "critical thinking"] }
+                ],
+                languages: ["English", "Malayalam", "Hindi"]
+            },
+            projects: [
+                {
+                    id: "timetable",
+                    title: "Smart Timetable Generation and Management Software",
+                    meta: "Team Leader | Team of 5",
+                    techLine: "",
+                    domainWeights: { fullstack: 3, backend: 4, frontend: 2, db: 4, swe: 3, agile: 4, cyber: 3, ai: 2, data: 2, qa: 2 },
+                    bulletPool: [
+                        {
+                            themes: ["fullstack", "swe", "agile", "backend"],
+                            text: "Built a full-stack web application for automated timetable generation and workload management, delivered through iterative Agile sprints."
+                        },
+                        {
+                            themes: ["backend", "db", "fullstack"],
+                            text: "Engineered backend services in Node.js and Express.js with MongoDB (Mongoose) for persistent storage, conflict detection, and substitution management."
+                        },
+                        {
+                            themes: ["data", "backend", "ai"],
+                            text: "Implemented bulk student data ingestion via ExcelJS upload alongside faculty registration and approval workflows."
+                        },
+                        {
+                            themes: ["cyber", "backend", "fullstack"],
+                            text: "Designed and implemented role-based authentication for 3 user roles (administrators, faculty, students) with permission-based access to system features."
+                        },
+                        {
+                            themes: ["frontend", "fullstack"],
+                            text: "Developed responsive frontend interfaces in HTML5, CSS3, and JavaScript for schedule viewing, absentee tracking, and faculty allocation."
+                        },
+                        {
+                            themes: ["agile", "swe", "qa"],
+                            text: "Led a 5-member team: ran sprint planning, allocated tasks, validated edge-case schedule conflicts, and integrated frontend and backend components."
+                        }
+                    ]
+                },
+                {
+                    id: "portfolio",
+                    title: "Personal Portfolio Website",
+                    meta: "Personal Project",
+                    techLine: "Tech: HTML, CSS, JavaScript | Deployed: GitHub Pages | Live Demo: anusree123anu.github.io/portfolio/",
+                    domainWeights: { frontend: 4, fullstack: 3, swe: 2, agile: 1, backend: 0, db: 0, cyber: 0, ai: 0, data: 0, qa: 1 },
+                    bulletPool: [
+                        {
+                            themes: ["frontend", "fullstack"],
+                            text: "Designed and developed a responsive multi-page portfolio website presenting education, technical skills, projects, internships, and contact workflows."
+                        },
+                        {
+                            themes: ["frontend", "fullstack", "swe"],
+                            text: "Implemented structured navigation, interactive UI components, and cross-device CSS media queries using HTML5, CSS3, and JavaScript."
+                        },
+                        {
+                            themes: ["swe", "agile", "qa"],
+                            text: "Maintained clean, modular source code with Git and GitHub version control and deployed live updates via GitHub Pages."
+                        }
+                    ]
+                },
+                {
+                    id: "itdept",
+                    title: "Government Engineering College Idukki – IT Department Website",
+                    meta: "Team Leader | Team of 5",
+                    techLine: "Tech: HTML, CSS, JavaScript | Deployed: Netlify | Live Demo: anusree-itdepartment.netlify.app",
+                    domainWeights: { frontend: 4, fullstack: 2, swe: 2, agile: 3, backend: 0, db: 0, cyber: 0, ai: 0, data: 0, qa: 1 },
+                    bulletPool: [
+                        {
+                            themes: ["frontend", "agile", "swe"],
+                            text: "Led a 5-member team to design and deploy a responsive static website covering academics, faculty, laboratories, timetables, and departmental events."
+                        },
+                        {
+                            themes: ["frontend", "fullstack"],
+                            text: "Structured intuitive frontend navigation and interactive page layouts tailored for students, faculty, and visitors."
+                        },
+                        {
+                            themes: ["swe", "frontend"],
+                            text: "Built page structure, styling, and interactive behaviors using HTML, CSS, and JavaScript, and deployed live via Netlify."
+                        }
+                    ]
+                }
+            ],
+            certifications: [
+                {
+                    title: "Junior Software Developer – NSQF Level 4",
+                    org: "IT-ITeS Sector Skills Council (IT-ITeS SSC), NSDC / Skill India",
+                    note: "National Occupational Standard aligned certification — 2023"
+                }
+            ],
+            experience: [
+                {
+                    id: "ai",
+                    role: "Artificial Intelligence Intern",
+                    company: "NoviTech R&D Private Limited",
+                    period: "Sep 2024 - Oct 2024 (1 Month)",
+                    domainWeights: { ai: 5, data: 4, swe: 2, backend: 1, fullstack: 1, qa: 2, cyber: 0 },
+                    bulletPool: [
+                        {
+                            themes: ["ai", "data"],
+                            text: "Developed an image and emotion recognition application in Python using OpenCV to detect faces and classify facial expressions."
+                        },
+                        {
+                            themes: ["ai", "swe", "data"],
+                            text: "Built 2-3 hands-on AI/ML projects from concept to working implementation, applying object-oriented and procedural programming in Python."
+                        },
+                        {
+                            themes: ["swe", "qa", "data"],
+                            text: "Tested and refined Python processing pipelines to translate theoretical models into reliable, maintainable code."
+                        }
+                    ]
+                },
+                {
+                    id: "cyber",
+                    role: "Cybersecurity Intern",
+                    company: "Corizo (Online Virtual Internship)",
+                    period: "May 2024 - Aug 2024 (3 Month)",
+                    domainWeights: { cyber: 5, qa: 3, swe: 2, backend: 2, fullstack: 1, ai: 0, data: 1 },
+                    bulletPool: [
+                        {
+                            themes: ["cyber", "backend"],
+                            text: "Completed a structured internship on core cybersecurity concepts, common attack vectors, threat identification, and mitigation practices."
+                        },
+                        {
+                            themes: ["cyber", "qa", "swe"],
+                            text: "Used Kali Linux tools in hands-on lab exercises and simulated security scenarios; completed analytical technical assessments."
+                        },
+                        {
+                            themes: ["cyber", "swe"],
+                            text: "Applied structured troubleshooting and risk assessment practices to reinforce defense-in-depth and secure system fundamentals."
+                        }
+                    ]
+                }
+            ],
+            education: [
+                {
+                    degree: "Bachelor of Technology, Information Technology",
+                    period: "2023 – 2027 (Expected April/May 2027)",
+                    details: "Government Engineering College, Idukki | CGPA: 6.82"
+                },
+                {
+                    degree: "Higher Secondary Education",
+                    institution: "Devi Vilasom Vocational HSS – 97%",
+                    period: "2021 - 2023"
+                }
+            ]
+        };
+
+        /* ============================================================
+           JOB DESCRIPTION PARSER & DYNAMIC ALIGNMENT ENGINE
+           ============================================================ */
+
+        const DOMAIN_PATTERNS = {
+            fullstack: ["full stack", "full-stack", "web application", "web developer", "web development", "mern", "html", "html5", "css", "css3", "javascript", "node", "nodejs", "node.js"],
+            frontend: ["frontend", "front-end", "ui", "ux", "responsive", "html", "html5", "css", "css3", "javascript", "dom", "browser", "web design"],
+            backend: ["backend", "back-end", "server", "node", "nodejs", "node.js", "express", "express.js", "api", "apis", "rest", "restful", "endpoint", "authentication"],
+            db: ["database", "databases", "mongodb", "sql", "postgresql", "mysql", "nosql", "schema", "query", "data storage", "mongoose"],
+            ai: ["ai", "ml", "ai/ml", "artificial intelligence", "machine learning", "opencv", "computer vision", "deep learning", "model", "models", "nlp", "python"],
+            data: ["data", "analytics", "analysis", "excel", "pipeline", "etl", "python", "sql"],
+            cyber: ["cyber", "cybersecurity", "security", "kali", "linux", "threat", "threats", "vulnerability", "mitigation", "soc", "infosec", "network", "access control", "rbac"],
+            agile: ["agile", "scrum", "sprint", "sprints", "team", "lead", "leadership", "collaborate", "collaboration", "cross-functional", "git", "github"],
+            qa: ["test", "testing", "qa", "quality", "debug", "debugging", "troubleshoot", "validation", "maintainable", "clean code"],
+            swe: ["software", "engineer", "developer", "associate", "oop", "object-oriented", "sdlc", "programming", "python", "java", "c"]
+        };
+
+        const KNOWN_ROLE_PHRASES = [
+            "Associate Software Engineer",
+            "Associate Engineer",
+            "Software Development Engineer",
+            "Software Developer",
+            "Software Engineer",
+            "Full-Stack Web Developer",
+            "Full-Stack Developer",
+            "Full Stack Developer",
+            "Frontend Developer",
+            "Front-End Developer",
+            "Backend Developer",
+            "Back-End Developer",
+            "Web Developer",
+            "Node.js Developer",
+            "Python Developer",
+            "AI/ML Engineer",
+            "Machine Learning Engineer",
+            "Data Analyst",
+            "Cybersecurity Analyst",
+            "Security Analyst",
+            "QA Engineer",
+            "IT Engineer",
+            "Graduate Engineer Trainee"
+        ];
+
+        const DOMAIN_TAGLINE_LABELS = {
+            fullstack: "Full-Stack Web",
+            frontend: "Frontend & Responsive UI",
+            backend: "Backend & Node.js",
+            db: "Databases (MongoDB/SQL)",
+            ai: "Python & AI/ML",
+            data: "Python & Data Processing",
+            cyber: "Cybersecurity & Linux",
+            agile: "Agile & Team Leadership",
+            qa: "Software Quality & Testing",
+            swe: "Software Development"
+        };
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function hasTerm(text, term) {
+            const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const re = new RegExp(`(?:^|[^a-z0-9_+#])${escaped}(?=$|[^a-z0-9_+#])`, "i");
+            return re.test(text);
+        }
+
+        function articleFor(phrase) {
+            return /^([aeiou]|it\b|ai\b|ml\b)/i.test(phrase.trim()) ? "an" : "a";
+        }
+
+        function extractTargetRole(jdText, topDomains) {
+            const explicitMatch = jdText.match(/(?:job\s*title|role|position|designation)\s*[:\-]\s*([^\n\r,;|]{3,55})/i);
+            if (explicitMatch && explicitMatch[1]) {
+                const candidate = explicitMatch[1].split(/\s+(?:using|with|for|at|in)\s+/i)[0].trim();
+                if (candidate.length >= 3) {
+                    return candidate;
+                }
+            }
+
+            const lower = jdText.toLowerCase();
+            for (const phrase of KNOWN_ROLE_PHRASES) {
+                if (lower.includes(phrase.toLowerCase())) {
+                    return phrase;
+                }
+            }
+
+            const primary = topDomains[0] || "swe";
+            const fallbackRoles = {
+                fullstack: "Full-Stack Web Developer",
+                frontend: "Frontend Web Developer",
+                backend: "Backend Software Developer",
+                db: "Backend & Database Developer",
+                ai: "AI/ML & Python Developer",
+                data: "Python & Data Analyst",
+                cyber: "Cybersecurity Analyst",
+                qa: "Software & QA Engineer",
+                agile: "Associate Software Engineer",
+                swe: "Associate Software Engineer"
+            };
+            return fallbackRoles[primary] || "Associate Software Engineer";
+        }
+
+        function analyzeJobDescription(jdText) {
+            const lower = jdText.toLowerCase();
+            const domainScores = {};
+
+            for (const [domain, keywords] of Object.entries(DOMAIN_PATTERNS)) {
+                let score = 0;
+                for (const kw of keywords) {
+                    if (hasTerm(lower, kw)) {
+                        score += 1;
+                    }
+                }
+                domainScores[domain] = score;
+            }
+
+            const rankedDomains = Object.entries(domainScores)
+                .filter(([, score]) => score > 0)
+                .sort((a, b) => b[1] - a[1])
+                .map(([domain]) => domain);
+
+            if (rankedDomains.length === 0) {
+                rankedDomains.push("swe", "fullstack", "agile");
+            }
+
+            const matchedSkills = [];
+            for (const category of ["programming", "webBackend", "toolsPlatforms", "coreConcepts", "softSkills"]) {
+                for (const skill of BASE_PROFILE.skillPool[category]) {
+                    const hit = skill.aliases.some((alias) => hasTerm(lower, alias));
+                    if (hit && !matchedSkills.includes(skill.label)) {
+                        matchedSkills.push(skill.label);
+                    }
+                }
+            }
+
+            const targetRole = extractTargetRole(jdText, rankedDomains);
+            return { lower, domainScores, rankedDomains, matchedSkills, targetRole };
+        }
+
+        function buildSkillCategory(items, jdLower) {
+            const matched = [];
+            const coreFallback = [];
+
+            for (const item of items) {
+                const isMatch = item.aliases.some((alias) => hasTerm(jdLower, alias));
+                if (isMatch) {
+                    matched.push(item.label);
+                } else if (!item.optional) {
+                    coreFallback.push(item.label);
+                }
+            }
+
+            return [...matched, ...coreFallback];
+        }
+
+        function buildTagline(analysis) {
+            const topLabels = analysis.rankedDomains
+                .slice(0, 3)
+                .map((d) => DOMAIN_TAGLINE_LABELS[d])
+                .filter(Boolean);
+
+            const parts = ["Information Technology Engineering Student", analysis.targetRole];
+            for (const label of topLabels) {
+                if (!parts.some((p) => p.toLowerCase().includes(label.toLowerCase()))) {
+                    parts.push(label);
+                }
+                if (parts.length >= 4) break;
+            }
+            return parts.join(" | ");
+        }
+
+        function buildSummary(analysis) {
+            const topSkillHighlights = analysis.matchedSkills.slice(0, 5);
+            const skillsPhrase = topSkillHighlights.length > 0
+                ? topSkillHighlights.join(", ")
+                : "Node.js, MongoDB, Python, HTML, CSS and JavaScript";
+
+            const primary = analysis.rankedDomains[0];
+            let experienceClause = `with hands-on experience applying ${skillsPhrase} to build scalable, maintainable software applications.`;
+            let domainClause = "Strong foundation in Object-Oriented Programming, SDLC, Agile methodology and Git/GitHub. Led a 5-member team in developing a role-based timetable management system, and gained practical exposure to Python-based AI/ML and cybersecurity through internships.";
+
+            if (primary === "ai" || primary === "data") {
+                experienceClause = `with hands-on experience applying ${skillsPhrase} to build Python-based AI/ML applications and data-driven software systems.`;
+                domainClause = "Strong foundation in Object-Oriented Programming, Python, SDLC, Agile methodology and Git/GitHub. Built image and emotion recognition solutions using OpenCV and led a 5-member team in delivering an automated timetable management platform.";
+            } else if (primary === "cyber") {
+                experienceClause = `with hands-on experience in ${skillsPhrase}, threat identification, mitigation practices, and secure role-based web applications.`;
+                domainClause = "Strong foundation in security fundamentals, Kali Linux lab testing, Object-Oriented Programming, SDLC and Git/GitHub. Completed structured cybersecurity internship training and led a 5-member team building a permission-based timetable system.";
+            } else if (primary === "frontend") {
+                experienceClause = `with hands-on experience using ${skillsPhrase} to design responsive, user-focused web interfaces and interactive frontend components.`;
+                domainClause = "Strong foundation in Responsive Web Design, SDLC, Agile methodology and Git/GitHub. Designed and deployed multi-page web applications on GitHub Pages and Netlify, and collaborated in a 5-member Agile team on a full-stack timetable system.";
+            } else if (primary === "backend" || primary === "db" || primary === "fullstack") {
+                experienceClause = `with hands-on experience building full-stack and backend web applications using ${skillsPhrase}.`;
+                domainClause = "Strong foundation in database design, role-based authentication, Object-Oriented Programming, SDLC, Agile methodology and Git/GitHub. Led a 5-member team in delivering a full-stack timetable generation system with Node.js and MongoDB.";
+            }
+
+            return `Final-year B.Tech Information Technology student at Government Engineering College, Idukki (expected graduation April/May 2027), ${experienceClause} ${domainClause} Seeking ${articleFor(analysis.targetRole)} ${analysis.targetRole} role to deliver clean, reliable, requirement-aligned software. Available to join from June 2027.`;
+        }
+
+        function scoreByDomains(domainWeights, domainScores) {
+            let total = 0;
+            for (const [domain, weight] of Object.entries(domainWeights)) {
+                total += (domainScores[domain] || 0) * weight;
+            }
+            return total;
+        }
+
+        function selectBullets(bulletPool, analysis, maxBullets) {
+            const scored = bulletPool.map((bullet, idx) => {
+                let score = 0;
+                for (const theme of bullet.themes) {
+                    score += (analysis.domainScores[theme] || 0) * 2;
+                    if (analysis.rankedDomains[0] === theme) score += 3;
+                }
+                const words = bullet.text.toLowerCase().split(/[^a-z0-9.+]+/);
+                for (const w of words) {
+                    if (w.length >= 4 && analysis.lower.includes(w)) {
+                        score += 1;
+                    }
+                }
+                return { bullet, score, idx };
+            });
+
+            scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+            return scored.slice(0, maxBullets).map((item) => item.bullet.text);
+        }
+
+        function buildResumeData(jdText) {
+            const analysis = analyzeJobDescription(jdText);
+            const tagline = buildTagline(analysis);
+            const summary = buildSummary(analysis);
+
+            let skillRows = [
+                { label: "Programming:", value: buildSkillCategory(BASE_PROFILE.skillPool.programming, analysis.lower).join(", ") },
+                { label: "Web & Backend:", value: buildSkillCategory(BASE_PROFILE.skillPool.webBackend, analysis.lower).join(", ") },
+                { label: "Tools & Platforms:", value: buildSkillCategory(BASE_PROFILE.skillPool.toolsPlatforms, analysis.lower).join(", ") },
+                { label: "Core Concepts:", value: buildSkillCategory(BASE_PROFILE.skillPool.coreConcepts, analysis.lower).join(", ") },
+                { label: "Soft Skills:", value: buildSkillCategory(BASE_PROFILE.skillPool.softSkills, analysis.lower).join(", ") },
+                { label: "Languages:", value: BASE_PROFILE.skillPool.languages.join(", ") }
+            ];
+
+            let projects = [...BASE_PROFILE.projects]
+                .map((project, idx) => ({
+                    project,
+                    idx,
+                    score: scoreByDomains(project.domainWeights, analysis.domainScores)
+                }))
+                .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+                .slice(0, 2)
+                .map(({ project }) => ({
+                    title: project.title,
+                    meta: project.meta,
+                    techLine: project.techLine,
+                    bullets: selectBullets(project.bulletPool, analysis, project.id === "timetable" ? 4 : 3)
+                }));
+
+            let experience = [...BASE_PROFILE.experience]
+                .map((exp, idx) => ({
+                    exp,
+                    idx,
+                    score: scoreByDomains(exp.domainWeights, analysis.domainScores)
+                }))
+                .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+                .map(({ exp }) => ({
+                    role: exp.role,
+                    company: exp.company,
+                    period: exp.period,
+                    bullets: selectBullets(exp.bulletPool, analysis, 2)
+                }));
+
+            let certifications = BASE_PROFILE.certifications;
+            let education = BASE_PROFILE.education;
+
+            if (resumeDetails) {
+                if (resumeDetails.technicalSkills) {
+                    const categorizedSkills = categorizeAdditionalSkills(resumeDetails.technicalSkills);
+                    const categoryRows = {
+                        programming: "Programming:",
+                        webBackend: "Web & Backend:",
+                        toolsPlatforms: "Tools & Platforms:",
+                        coreConcepts: "Core Concepts:",
+                        softSkills: "Soft Skills:"
+                    };
+
+                    for (const [category, rowLabel] of Object.entries(categoryRows)) {
+                        if (!categorizedSkills[category].length) continue;
+
+                        const row = skillRows.find((item) => item.label === rowLabel);
+                        if (!row) continue;
+
+                        const existingSkills = row.value
+                            .split(",")
+                            .map((skill) => skill.trim())
+                            .filter(Boolean);
+
+                        for (const skill of categorizedSkills[category]) {
+                            const alreadyIncluded = existingSkills.some((existingSkill) =>
+                                existingSkill.toLowerCase() === skill.toLowerCase()
+                            );
+                            if (!alreadyIncluded) existingSkills.push(skill);
+                        }
+
+                        row.value = existingSkills.join(", ");
+                    }
+
+                    if (categorizedSkills.additional.length) {
+                        skillRows.push({
+                            label: "Additional Technical Skills:",
+                            value: categorizedSkills.additional.join(", ")
+                        });
+                    }
+                }
+
+                if (resumeDetails.projects?.length) {
+                    const additionalProjects = resumeDetails.projects
+                        .filter((entry) => entry.projectName || entry.projectDetails)
+                        .map((entry) => ({
+                            title: entry.projectName || "Project",
+                            meta: "Additional Project",
+                            techLine: "",
+                            bullets: splitDetailLines(entry.projectDetails)
+                        }));
+                    projects = [...projects, ...additionalProjects];
+                }
+
+                if (resumeDetails.certifications?.length) {
+                    const additionalCertifications = resumeDetails.certifications
+                        .filter((entry) => entry.certificationName || entry.certificationDetails)
+                        .map((entry) => ({
+                            title: entry.certificationName || "Certification",
+                            org: entry.certificationDetails || "",
+                            note: "Additional Certification"
+                        }));
+                    certifications = [...certifications, ...additionalCertifications];
+                }
+
+                if (resumeDetails.workExperience?.length) {
+                    const additionalExperience = resumeDetails.workExperience
+                        .filter((entry) => entry.organizationName || entry.internshipJobTitle || entry.experienceDetails)
+                        .map((entry) => ({
+                            role: entry.internshipJobTitle || "Work Experience",
+                            company: entry.organizationName || "",
+                            period: entry.durationMonths ? `${entry.durationMonths} month${entry.durationMonths === "1" ? "" : "s"}` : "",
+                            bullets: splitDetailLines(entry.experienceDetails)
+                        }));
+                    experience = [...experience, ...additionalExperience];
+                }
+
+                if (resumeDetails.education?.length) {
+                    const additionalEducation = resumeDetails.education
+                        .filter((entry) => entry.institutionName || entry.educationDetails || entry.marks)
+                        .map((entry) => ({
+                            degree: entry.educationDetails || "Education",
+                            institution: entry.institutionName || "",
+                            period: entry.marks ? `Score: ${entry.marks}` : "",
+                            details: entry.institutionName ? `${entry.institutionName}${entry.marks ? ` | Score: ${entry.marks}` : ""}` : (entry.marks || "")
+                        }));
+                    education = [...education, ...additionalEducation];
+                }
+            }
+
+            return {
+                name: BASE_PROFILE.name,
+                tagline,
+                contactLines: BASE_PROFILE.contactLines,
+                summary,
+                skillRows,
+                projects,
+                certifications,
+                experience,
+                education,
+                analysis
+            };
+        }
+
+        function renderResumeSheet(data) {
+            const skillRowsHtml = data.skillRows
+                .map((row) => `<div class="rs-skill-line"><strong>${escapeHtml(row.label)}</strong> ${escapeHtml(row.value)}</div>`)
+                .join("");
+
+            const projectsHtml = data.projects.map((project) => {
+                const techHtml = project.techLine
+                    ? `<div class="rs-entry-sub">${escapeHtml(project.techLine)}</div>`
+                    : "";
+                const bulletsHtml = project.bullets
+                    .map((text) => `<li>${escapeHtml(text)}</li>`)
+                    .join("");
+
+                return `
+                    <div class="rs-entry">
+                        <div class="rs-entry-head">
+                            <span class="rs-entry-title">${escapeHtml(project.title)}</span>
+                            <span class="rs-entry-meta">${escapeHtml(project.meta)}</span>
+                        </div>
+                        ${techHtml}
+                        <ul class="rs-bullets">${bulletsHtml}</ul>
+                    </div>
+                `;
+            }).join("");
+
+            const experienceHtml = data.experience.map((exp) => {
+                const bulletsHtml = exp.bullets
+                    .map((text) => `<li>${escapeHtml(text)}</li>`)
+                    .join("");
+
+                return `
+                    <div class="rs-entry">
+                        <div class="rs-entry-head">
+                            <span><strong>${escapeHtml(exp.role)}</strong> - ${escapeHtml(exp.company)}</span>
+                            <span class="rs-entry-meta">${escapeHtml(exp.period)}</span>
+                        </div>
+                        <ul class="rs-bullets">${bulletsHtml}</ul>
+                    </div>
+                `;
+            }).join("");
+
+            const certsHtml = data.certifications.map((cert) => `
+                <div class="rs-entry">
+                    <div class="rs-entry-sub">&bull; <strong>${escapeHtml(cert.title)}</strong></div>
+                    <div class="rs-cert-org">${escapeHtml(cert.org)}</div>
+                    <div class="rs-cert-note">${escapeHtml(cert.note)}</div>
+                </div>
+            `).join("");
+
+            const educationHtml = data.education.map((eduEntry) => `
+                <div class="rs-entry">
+                    <div class="rs-entry-head">
+                        <span class="rs-entry-title">${escapeHtml(eduEntry.degree || eduEntry.details || "Education")}</span>
+                        <span class="rs-entry-meta">${escapeHtml(eduEntry.period || "")}</span>
+                    </div>
+                    ${eduEntry.institution ? `<div class="rs-entry-sub">${escapeHtml(eduEntry.institution)}</div>` : ""}
+                </div>
+            `).join("");
+
+            return `
+                <div class="resume-sheet" id="resumeSheet">
+                    <div class="rs-header">
+                        <div class="rs-name">${escapeHtml(data.name)}</div>
+                        <div class="rs-tagline">${escapeHtml(data.tagline)}</div>
+                        <div class="rs-contact">
+                            ${data.contactLines.map((line) => escapeHtml(line)).join("<br />")}
+                        </div>
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">PROFESSIONAL SUMMARY</div>
+                        <p class="rs-summary">${escapeHtml(data.summary)}</p>
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">TECHNICAL SKILLS</div>
+                        ${skillRowsHtml}
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">PROJECTS</div>
+                        ${projectsHtml}
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">CERTIFICATIONS</div>
+                        ${certsHtml}
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">WORK EXPERIENCE</div>
+                        ${experienceHtml}
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">EDUCATION</div>
+                        ${educationHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResumeHtml(jdText) {
+            const data = buildResumeData(jdText);
+            return { html: renderResumeSheet(data), analysis: data.analysis, data };
+        }
+
+        /* ============================================================
+           PURE-JS VECTOR PDF BUILDER (ALIGNED TO RESUME 1.PDF)
+           ============================================================ */
+
+        const _measureCanvas = typeof document !== "undefined" ? document.createElement("canvas") : null;
+        const _measureCtx = _measureCanvas ? _measureCanvas.getContext("2d") : null;
+
+        function measurePdfTextWidth(text, fontKey, fontSize) {
+            if (_measureCtx) {
+                const style = fontKey === "F2" ? "bold" : fontKey === "F3" ? "italic" : "normal";
+                _measureCtx.font = `${style} 100px Helvetica, Arial, sans-serif`;
+                return (_measureCtx.measureText(text).width * fontSize * 1.02) / 100;
+            }
+            const factor = fontKey === "F2" ? 0.55 : 0.51;
+            return text.length * fontSize * factor;
+        }
+
+        function toWinAnsiPdfString(str) {
+            const winAnsiMap = {
+                "\u2013": "\\226", // en-dash
+                "\u2014": "\\227", // em-dash
+                "\u2018": "'",
+                "\u2019": "'",
+                "\u201c": '"',
+                "\u201d": '"',
+                "\u2022": "\\225"  // bullet
+            };
+
+            let out = "";
+            for (const ch of String(str)) {
+                if (winAnsiMap[ch]) {
+                    out += winAnsiMap[ch];
+                } else if (ch === "\\") {
+                    out += "\\\\";
+                } else if (ch === "(") {
+                    out += "\\(";
+                } else if (ch === ")") {
+                    out += "\\)";
+                } else {
+                    const code = ch.charCodeAt(0);
+                    out += (code >= 32 && code <= 126) ? ch : (code <= 255 ? `\\${code.toString(8).padStart(3, "0")}` : "-");
+                }
+            }
+            return out;
+        }
+
+        function wrapPdfText(text, fontKey, fontSize, maxWidth) {
+            const words = String(text).trim().split(/\s+/);
+            const lines = [];
+            let current = "";
+
+            for (const word of words) {
+                const candidate = current ? `${current} ${word}` : word;
+                if (measurePdfTextWidth(candidate, fontKey, fontSize) <= maxWidth || !current) {
+                    current = candidate;
+                } else {
+                    lines.push(current);
+                    current = word;
+                }
+            }
+            if (current) {
+                lines.push(current);
+            }
+            return lines;
+        }
+
+        function buildResumePdfBytes(data) {
+            const PAGE_W = 595.28;
+            const PAGE_H = 841.89;
+            const MARGIN_X = 40;
+            const RIGHT_X = PAGE_W - MARGIN_X;
+            const CONTENT_W = RIGHT_X - MARGIN_X;
+            const BOTTOM_Y = 34;
+
+            const pages = [[]];
+            let y = PAGE_H - 36;
+
+            const ops = () => pages[pages.length - 1];
+
+            function ensureSpace(needed) {
+                if (y - needed < BOTTOM_Y) {
+                    pages.push([]);
+                    y = PAGE_H - 38;
+                }
+            }
+
+            function drawText(text, x, yPos, fontKey, fontSize, rgb = [0.07, 0.07, 0.07]) {
+                ops().push(
+                    `BT /${fontKey} ${fontSize.toFixed(2)} Tf ${rgb[0]} ${rgb[1]} ${rgb[2]} rg 1 0 0 1 ${x.toFixed(2)} ${yPos.toFixed(2)} Tm (${toWinAnsiPdfString(text)}) Tj ET`
+                );
+            }
+
+            function drawCentered(text, fontKey, fontSize, lineGap, rgb = [0.10, 0.10, 0.10]) {
+                for (const line of wrapPdfText(text, fontKey, fontSize, CONTENT_W)) {
+                    ensureSpace(lineGap);
+                    const w = measurePdfTextWidth(line, fontKey, fontSize);
+                    const x = Math.max(MARGIN_X, (PAGE_W - w) / 2);
+                    drawText(line, x, y, fontKey, fontSize, rgb);
+                    y -= lineGap;
+                }
+            }
+
+            function drawSectionHeading(title) {
+                y -= 6;
+                ensureSpace(24);
+                const navy = [0.122, 0.306, 0.475];
+                drawText(title, MARGIN_X, y, "F2", 10.5, navy);
+                y -= 3.5;
+                ops().push(
+                    `${navy[0]} ${navy[1]} ${navy[2]} RG 1.20 w ${MARGIN_X.toFixed(2)} ${y.toFixed(2)} m ${RIGHT_X.toFixed(2)} ${y.toFixed(2)} l S`
+                );
+                y -= 12;
+            }
+
+            function drawParagraph(text, fontKey = "F1", fontSize = 8.9, lineGap = 11.6, x = MARGIN_X, maxW = CONTENT_W, rgb = [0.10, 0.10, 0.10]) {
+                for (const line of wrapPdfText(text, fontKey, fontSize, maxW)) {
+                    ensureSpace(lineGap);
+                    drawText(line, x, y, fontKey, fontSize, rgb);
+                    y -= lineGap;
+                }
+            }
+
+            function drawInlineBoldRow(boldPrefix, restText, fontSize = 8.9, lineGap = 11.6) {
+                const boldW = measurePdfTextWidth(`${boldPrefix} `, "F2", fontSize);
+                const firstLineMaxW = Math.max(80, CONTENT_W - boldW);
+                const words = String(restText).trim().split(/\s+/);
+                let firstLine = "";
+                let idx = 0;
+
+                while (idx < words.length) {
+                    const candidate = firstLine ? `${firstLine} ${words[idx]}` : words[idx];
+                    if (measurePdfTextWidth(candidate, "F1", fontSize) <= firstLineMaxW || !firstLine) {
+                        firstLine = candidate;
+                        idx += 1;
+                    } else {
+                        break;
+                    }
+                }
+
+                ensureSpace(lineGap);
+                drawText(boldPrefix, MARGIN_X, y, "F2", fontSize, [0.07, 0.07, 0.07]);
+                if (firstLine) {
+                    drawText(firstLine, MARGIN_X + boldW, y, "F1", fontSize, [0.10, 0.10, 0.10]);
+                }
+                y -= lineGap;
+
+                if (idx < words.length) {
+                    drawParagraph(words.slice(idx).join(" "), "F1", fontSize, lineGap, MARGIN_X, CONTENT_W);
+                }
+            }
+
+            function drawSplitHeader(leftBold, leftRegular, rightText, fontSize = 9.1, lineGap = 12) {
+                ensureSpace(lineGap);
+                const rightW = measurePdfTextWidth(rightText, "F1", 8.6);
+                const rightX = RIGHT_X - rightW;
+                drawText(leftBold, MARGIN_X, y, "F2", fontSize, [0.07, 0.07, 0.07]);
+                if (leftRegular) {
+                    const boldW = measurePdfTextWidth(leftBold, "F2", fontSize);
+                    drawText(leftRegular, MARGIN_X + boldW, y, "F1", fontSize, [0.10, 0.10, 0.10]);
+                }
+                drawText(rightText, rightX, y, "F1", 8.6, [0.15, 0.15, 0.15]);
+                y -= lineGap;
+            }
+
+            function drawBullet(text, fontSize = 8.7, lineGap = 11.3) {
+                const lines = wrapPdfText(text, "F1", fontSize, CONTENT_W - 18);
+                ensureSpace(lineGap);
+                drawText("\u2022", MARGIN_X + 7, y, "F1", fontSize, [0.10, 0.10, 0.10]);
+                for (const line of lines) {
+                    ensureSpace(lineGap);
+                    drawText(line, MARGIN_X + 17, y, "F1", fontSize, [0.10, 0.10, 0.10]);
+                    y -= lineGap;
+                }
+            }
+
+            // 1. Header
+            drawCentered(data.name, "F2", 18, 20, [0.07, 0.07, 0.07]);
+            drawCentered(data.tagline, "F1", 8.9, 11.5, [0.13, 0.13, 0.13]);
+            for (const cLine of data.contactLines) {
+                drawCentered(cLine, "F1", 8.5, 11, [0.13, 0.13, 0.13]);
+            }
+
+            // 2. Professional Summary
+            drawSectionHeading("PROFESSIONAL SUMMARY");
+            drawParagraph(data.summary, "F1", 8.9, 11.5);
+
+            // 3. Technical Skills
+            drawSectionHeading("TECHNICAL SKILLS");
+            for (const row of data.skillRows) {
+                drawInlineBoldRow(row.label, row.value, 8.8, 11.3);
+            }
+
+            // 4. Projects
+            drawSectionHeading("PROJECTS");
+            for (const proj of data.projects) {
+                drawSplitHeader(proj.title, "", proj.meta, 9.1, 11.5);
+                if (proj.techLine) {
+                    drawParagraph(proj.techLine, "F1", 8.6, 11, MARGIN_X, CONTENT_W);
+                }
+                for (const b of proj.bullets) {
+                    drawBullet(b, 8.7, 11.2);
+                }
+                y -= 3;
+            }
+
+            // 5. Certifications
+            drawSectionHeading("CERTIFICATIONS");
+            for (const cert of data.certifications) {
+                ensureSpace(34);
+                drawText("\u2022", MARGIN_X + 2, y, "F1", 8.9, [0.07, 0.07, 0.07]);
+                drawText(cert.title, MARGIN_X + 10, y, "F2", 8.9, [0.07, 0.07, 0.07]);
+                y -= 11.2;
+                drawParagraph(cert.org, "F1", 8.7, 11, MARGIN_X + 10, CONTENT_W - 10);
+                drawParagraph(cert.note, "F3", 8.6, 11, MARGIN_X + 10, CONTENT_W - 10);
+            }
+
+            // 6. Work Experience
+            drawSectionHeading("WORK EXPERIENCE");
+            for (const exp of data.experience) {
+                drawSplitHeader(exp.role, ` - ${exp.company}`, exp.period, 9.0, 11.5);
+                for (const b of exp.bullets) {
+                    drawBullet(b, 8.7, 11.2);
+                }
+                y -= 3;
+            }
+
+            // 7. Education
+            drawSectionHeading("EDUCATION");
+            const edu = data.education;
+            for (const eduEntry of edu) {
+                drawSplitHeader(eduEntry.degree || "Education", eduEntry.institution ? ` - ${eduEntry.institution}` : "", eduEntry.period || "", 9.0, 11.2);
+                if (eduEntry.details && eduEntry.details !== eduEntry.institution) {
+                    drawParagraph(eduEntry.details, "F1", 8.7, 11.5);
+                }
+            }
+
+            // Assemble valid PDF 1.4 byte stream
+            const objects = [];
+            const addObj = (body) => {
+                objects.push(body);
+                return objects.length;
+            };
+
+            const catalogId = addObj("");
+            const pagesId = addObj("");
+            const fontRegularId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+            const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+            const fontItalicId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>");
+
+            const pageIds = [];
+            for (const pageOps of pages) {
+                const streamStr = pageOps.join("\n");
+                const contentId = addObj(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream`);
+                const pageId = addObj(
+                    `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R /F3 ${fontItalicId} 0 R >> >> /Contents ${contentId} 0 R >>`
+                );
+                pageIds.push(pageId);
+            }
+
+            objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+            objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
+
+            let pdf = "%PDF-1.4\n";
+            const offsets = [0];
+            for (let i = 0; i < objects.length; i++) {
+                offsets.push(pdf.length);
+                pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+            }
+
+            const xrefOffset = pdf.length;
+            pdf += `xref\n0 ${objects.length + 1}\n`;
+            pdf += "0000000000 65535 f \n";
+            for (let i = 1; i <= objects.length; i++) {
+                pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+            }
+            pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+            const bytes = new Uint8Array(pdf.length);
+            for (let i = 0; i < pdf.length; i++) {
+                bytes[i] = pdf.charCodeAt(i) & 0xff;
+            }
+            return bytes;
+        }
+
+        function buildResumePdfBlob(data) {
+            return new Blob([buildResumePdfBytes(data)], { type: "application/pdf" });
+        }
+
+        /* ============================================================
+           UI EVENT HANDLERS
+           ============================================================ */
+
+        const jdInput = document.getElementById("jobDescription");
+        const jdError = document.getElementById("jdError");
+        const alignmentBanner = document.getElementById("alignmentBanner");
+        const generateBtn = document.getElementById("generateBtn");
+        const generatedResumeEl = document.getElementById("generatedResume");
+        const downloadResumeBtn = document.getElementById("downloadResumeBtn");
+        const addDetailsBtn = document.getElementById("addDetailsBtn");
+        const detailsStatus = document.getElementById("detailsStatus");
+
+        const technicalSkillsField = document.getElementById("technicalSkills");
+        const entryContainers = {
+            projects: document.getElementById("projectsEntries"),
+            certifications: document.getElementById("certificationsEntries"),
+            workExperience: document.getElementById("workExperienceEntries"),
+            education: document.getElementById("educationEntries")
+        };
+
+        let resumeEntryCounter = 0;
+        let resumeDetails = null;
+        let lastGeneratedData = null;
+
+        function escapeFieldValue(value) {
+            return String(value || "")
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function addEntry(section, data = {}) {
+            resumeEntryCounter += 1;
+            let fields = [];
+            let title = "Entry";
+
+            if (section === "projects") {
+                title = "Project Entry";
+                fields = [["Project Name:", "projectName", "text", false, data.projectName], ["Details of the Project:", "projectDetails", "textarea", true, data.projectDetails]];
+            } else if (section === "certifications") {
+                title = "Certification Entry";
+                fields = [["Certification Name:", "certificationName", "text", false, data.certificationName], ["Details of the Certification:", "certificationDetails", "textarea", true, data.certificationDetails]];
+            } else if (section === "workExperience") {
+                title = "Work Experience / Internship Entry";
+                fields = [["Organization Name:", "organizationName", "text", false, data.organizationName], ["Internship / Job Title:", "internshipJobTitle", "text", false, data.internshipJobTitle], ["Details of the Experience:", "experienceDetails", "textarea", true, data.experienceDetails], ["Duration (Months):", "durationMonths", "number", false, data.durationMonths]];
+            } else if (section === "education") {
+                title = "Education Entry";
+                fields = [["Institution / Organization Name:", "institutionName", "text", true, data.institutionName], ["Education Details:", "educationDetails", "textarea", true, data.educationDetails], ["Marks / Percentage / CGPA:", "marks", "text", true, data.marks]];
+            }
+
+            const fieldHtml = fields.map(([label, name, type, fullWidth, value]) => {
+                const id = `${section}-${name}-${resumeEntryCounter}`;
+                const control = type === "textarea"
+                    ? `<textarea id="${id}" name="${name}" rows="5">${escapeFieldValue(value)}</textarea>`
+                    : `<input id="${id}" name="${name}" type="${type}" value="${escapeFieldValue(value)}" />`;
+                return `<div class="change-field ${fullWidth ? "full-width" : ""}"><label for="${id}">${label}</label>${control}</div>`;
+            }).join("");
+
+            entryContainers[section].insertAdjacentHTML("beforeend", `<div class="entry-card" data-section="${section}"><div class="entry-card-header"><span>${title}</span><button type="button" class="remove-entry-btn">Remove</button></div><div class="entry-fields">${fieldHtml}</div></div>`);
+        }
+
+        function collectResumeDetails() {
+            const details = {
+                technicalSkills: technicalSkillsField.value.trim(),
+                projects: [],
+                certifications: [],
+                workExperience: [],
+                education: []
+            };
+
+            for (const section of ["projects", "certifications", "workExperience", "education"]) {
+                document.querySelectorAll(`#${section}Entries .entry-card`).forEach((card) => {
+                    const entry = {};
+                    card.querySelectorAll("input, textarea").forEach((field) => {
+                        entry[field.name] = field.value.trim();
+                    });
+                    if (Object.values(entry).some((value) => value)) details[section].push(entry);
+                });
+            }
+
+            resumeDetails = details;
+            return details;
+        }
+
+        async function loadSavedDetails() {
+            try {
+                const response = await fetch("/api/resume-details");
+                if (!response.ok) throw new Error("Load failed");
+                const saved = await response.json();
+
+                // Keep saved additions available to the resume generator,
+                // but leave the update form blank for the user's next details.
+                resumeDetails = saved && typeof saved === "object" ? saved : null;
+                technicalSkillsField.value = "";
+                for (const section of ["projects", "certifications", "workExperience", "education"]) {
+                    entryContainers[section].innerHTML = "";
+                    addEntry(section);
+                }
+            } catch (error) {
+                resumeDetails = null;
+                technicalSkillsField.value = "";
+                ["projects", "certifications", "workExperience", "education"]
+                    .forEach((section) => {
+                        entryContainers[section].innerHTML = "";
+                        addEntry(section);
+                    });
+            }
+        }
+
+        function resetDetailsForm() {
+            technicalSkillsField.value = "";
+            for (const section of ["projects", "certifications", "workExperience", "education"]) {
+                entryContainers[section].innerHTML = "";
+                addEntry(section);
+            }
+        }
+
+        function refreshGeneratedResume(savedDetails) {
+            resumeDetails = savedDetails;
+            const jdText = jdInput.value.trim();
+            if (!jdText) return;
+
+            const { html, analysis, data } = renderResumeHtml(jdText);
+            lastGeneratedData = data;
+            generatedResumeEl.innerHTML = html;
+
+            const matchedText = analysis.matchedSkills.length > 0
+                ? analysis.matchedSkills.slice(0, 8).join(", ")
+                : "Software Development Fundamentals";
+
+            alignmentBanner.innerHTML = `<strong>Aligned Role:</strong> ${escapeHtml(analysis.targetRole)} &nbsp;|&nbsp; <strong>Matched JD Skills:</strong> ${escapeHtml(matchedText)}`;
+            alignmentBanner.classList.add("visible");
+        }
+        function escapeHtml(value) {
+            return String(value || "")
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function handleGenerate() {
+            const jdText = jdInput.value.trim();
+            if (!jdText) {
+                jdError.textContent = "Please enter a job description before generating the resume.";
+                jdError.classList.add("visible");
+                alignmentBanner.classList.remove("visible");
+                jdInput.focus();
+                return false;
+            }
+
+            jdError.classList.remove("visible");
+
+            collectResumeDetails();
+            const { html, analysis, data } = renderResumeHtml(jdText);
+            lastGeneratedData = data;
+            generatedResumeEl.innerHTML = html;
+
+            const matchedText = analysis.matchedSkills.length > 0
+                ? analysis.matchedSkills.slice(0, 8).join(", ")
+                : "Software Development Fundamentals";
+
+            alignmentBanner.innerHTML = `<strong>Aligned Role:</strong> ${escapeHtml(analysis.targetRole)} &nbsp;|&nbsp; <strong>Matched JD Skills:</strong> ${escapeHtml(matchedText)}`;
+            alignmentBanner.classList.add("visible");
+            return true;
+        }
+
+        document.getElementById("generateBtn").addEventListener("click", handleGenerate);
+        document.getElementById("jobDescription").addEventListener("input", () => {
+            if (document.getElementById("jobDescription").value.trim()) {
+                document.getElementById("jdError").classList.remove("visible");
+            }
+        });
+
+        document.querySelectorAll("[data-add-section]").forEach((button) => {
+            button.addEventListener("click", () => addEntry(button.dataset.addSection));
+        });
+
+        document.querySelector(".changes-section").addEventListener("click", (event) => {
+            if (event.target.classList.contains("remove-entry-btn")) {
+                const card = event.target.closest(".entry-card");
+                if (card) card.remove();
+            }
+        });
+
+        addDetailsBtn.addEventListener("click", async () => {
+            const details = collectResumeDetails();
+            addDetailsBtn.disabled = true;
+            addDetailsBtn.textContent = "Saving...";
+            detailsStatus.classList.remove("error");
+
+            try {
+                const response = await fetch("/api/resume-details", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(details)
+                });
+                if (!response.ok) throw new Error("Save failed");
+
+                const savedResponse = await response.json();
+                const savedDetails = savedResponse.details || details;
+                resetDetailsForm();
+                refreshGeneratedResume(savedDetails);
+
+                detailsStatus.textContent = "Details saved successfully. The form is ready for your next update.";
+                addDetailsBtn.textContent = "Added!";
+                setTimeout(() => { addDetailsBtn.textContent = "Add Details"; }, 2000);
+            } catch (error) {
+                detailsStatus.textContent = "Could not save details. Make sure the backend server is running.";
+                detailsStatus.classList.add("error");
+                addDetailsBtn.textContent = "Add Details";
+            } finally {
+                addDetailsBtn.disabled = false;
+            }
+        });
+
+        document.getElementById("downloadResumeBtn").addEventListener("click", () => {
+            if (!lastGeneratedData) {
+                if (!handleGenerate()) return;
+            }
+
+            const blob = buildResumePdfBlob(lastGeneratedData);
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            const roleSlug = lastGeneratedData.analysis.targetRole
+                .replace(/[^a-z0-9]+/gi, "_")
+                .replace(/^_+|_+$/g, "");
+            link.href = url;
+            link.download = roleSlug ? `Anusree_P_Nair_${roleSlug}_Resume.pdf` : "Anusree_P_Nair_Resume.pdf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        function splitAdditionalSkills(value) {
+            return String(value || "")
+                .split(/[,;\n]+/)
+                .map((skill) => skill.trim())
+                .filter(Boolean);
+        }
+
+        function categorizeAdditionalSkills(skillText) {
+            const categorized = {
+                programming: [],
+                webBackend: [],
+                toolsPlatforms: [],
+                coreConcepts: [],
+                softSkills: [],
+                additional: []
+            };
+
+            for (const skill of splitAdditionalSkills(skillText)) {
+                const normalizedSkill = skill.toLowerCase().replace(/\./g, "").trim();
+                let matchedCategory = null;
+
+                for (const category of ["programming", "webBackend", "toolsPlatforms", "coreConcepts", "softSkills"]) {
+                    const matched = BASE_PROFILE.skillPool[category].some((item) => {
+                        const itemNames = [item.label, ...(item.aliases || [])]
+                            .map((name) => name.toLowerCase().replace(/\./g, "").trim());
+                        return itemNames.some((name) => name && (normalizedSkill === name || normalizedSkill.includes(name) || name.includes(normalizedSkill)));
+                    });
+
+                    if (matched) {
+                        matchedCategory = category;
+                        break;
+                    }
+                }
+
+                if (matchedCategory) categorized[matchedCategory].push(skill);
+                else categorized.additional.push(skill);
+            }
+
+            return categorized;
+        }
+
+        loadSavedDetails();
+    </script>
+
+</body>
+
+</html>

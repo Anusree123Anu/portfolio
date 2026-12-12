@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-resume-backend",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
