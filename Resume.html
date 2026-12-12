@@ -1805,6 +1805,45 @@
         let resumeDetails = null;
         let lastGeneratedData = null;
 
+        const RESUME_STORAGE_KEY = "portfolioResumeSavedDetails";
+
+        function readLocalResumeDetails() {
+            try {
+                return JSON.parse(localStorage.getItem(RESUME_STORAGE_KEY) || "null");
+            } catch {
+                return null;
+            }
+        }
+
+        function storeLocalResumeDetails(details) {
+            try {
+                localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(details || {}));
+            } catch {
+                // Resume generation will continue without browser persistence.
+            }
+        }
+
+        function mergeSavedResumeDetails(primary, fallback) {
+            const first = primary && typeof primary === "object" ? primary : {};
+            const second = fallback && typeof fallback === "object" ? fallback : {};
+            const skills = [...new Set(
+                [first.technicalSkills, second.technicalSkills]
+                    .filter(Boolean)
+                    .flatMap((value) => String(value).split(/[,;\n]+/))
+                    .map((value) => value.trim())
+                    .filter(Boolean)
+            )].join(", ");
+
+            const merged = { technicalSkills: skills };
+            for (const section of ["projects", "certifications", "workExperience", "education"]) {
+                const entries = [...(Array.isArray(first[section]) ? first[section] : []), ...(Array.isArray(second[section]) ? second[section] : [])];
+                merged[section] = entries.filter((entry, index) =>
+                    entries.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(entry)) === index
+                );
+            }
+            return merged;
+        }
+
         function escapeFieldValue(value) {
             return String(value || "")
                 .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -1870,15 +1909,20 @@
                 const saved = await response.json();
 
                 // Keep saved additions available to the resume generator,
-                // but leave the update form blank for the user's next details.
-                resumeDetails = saved && typeof saved === "object" ? saved : null;
-                               technicalSkillsField.value = "";
+                // merge backend data with browser-backed data, and leave the form blank.
+                const localDetails = readLocalResumeDetails();
+                resumeDetails = mergeSavedResumeDetails(localDetails, saved);
+                storeLocalResumeDetails(resumeDetails);
+
+                technicalSkillsField.value = "";
                 for (const section of ["projects", "certifications", "workExperience", "education"]) {
                     entryContainers[section].innerHTML = "";
                     addEntry(section);
                 }
             } catch (error) {
-                resumeDetails = null;
+                resumeDetails = readLocalResumeDetails();
+                if (!resumeDetails) resumeDetails = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+                storeLocalResumeDetails(resumeDetails);
                 technicalSkillsField.value = "";
                 ["projects", "certifications", "workExperience", "education"]
                     .forEach((section) => {
@@ -1930,7 +1974,8 @@
 
             jdError.classList.remove("visible");
 
-            collectResumeDetails();
+            resumeDetails = mergeSavedResumeDetails(readLocalResumeDetails(), resumeDetails);
+            storeLocalResumeDetails(resumeDetails);
             const { html, analysis, data } = renderResumeHtml(jdText);
             lastGeneratedData = data;
             generatedResumeEl.innerHTML = html;
@@ -1977,7 +2022,8 @@
                 if (!response.ok) throw new Error("Save failed");
 
                 const savedResponse = await response.json();
-                const savedDetails = savedResponse.details || details;
+                const savedDetails = mergeSavedResumeDetails(readLocalResumeDetails(), savedResponse.details || details);
+                storeLocalResumeDetails(savedDetails);
                 resetDetailsForm();
                 refreshGeneratedResume(savedDetails);
 
