@@ -1860,7 +1860,6 @@
                 });
             }
 
-            resumeDetails = details;
             return details;
         }
 
@@ -1873,7 +1872,7 @@
                 // Keep saved additions available to the resume generator,
                 // but leave the update form blank for the user's next details.
                 resumeDetails = saved && typeof saved === "object" ? saved : null;
-                technicalSkillsField.value = "";
+                               technicalSkillsField.value = "";
                 for (const section of ["projects", "certifications", "workExperience", "education"]) {
                     entryContainers[section].innerHTML = "";
                     addEntry(section);

@@ -92,16 +92,27 @@ const server = http.createServer((request, response) => {
           }
 
           const incomingSkills = String(payload.technicalSkills || "").trim();
-          const combinedSkills = [existing.technicalSkills, incomingSkills]
-            .filter(Boolean)
-            .join(", ");
+          const combinedSkills = [...new Set(
+            [existing.technicalSkills, incomingSkills]
+              .filter(Boolean)
+              .flatMap((value) => value.split(/[,;\n]+/))
+              .map((value) => value.trim())
+              .filter(Boolean)
+          )].join(", ");
+
+          const mergeUniqueEntries = (existingEntries, incomingEntries) => {
+            const combined = [...existingEntries, ...incomingEntries];
+            return combined.filter((entry, index) =>
+              combined.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(entry)) === index
+            );
+          };
 
           const details = {
             technicalSkills: combinedSkills,
-            projects: [...existing.projects, ...(Array.isArray(payload.projects) ? payload.projects : [])],
-            certifications: [...existing.certifications, ...(Array.isArray(payload.certifications) ? payload.certifications : [])],
-            workExperience: [...existing.workExperience, ...(Array.isArray(payload.workExperience) ? payload.workExperience : [])],
-            education: [...existing.education, ...(Array.isArray(payload.education) ? payload.education : [])]
+            projects: mergeUniqueEntries(existing.projects, Array.isArray(payload.projects) ? payload.projects : []),
+            certifications: mergeUniqueEntries(existing.certifications, Array.isArray(payload.certifications) ? payload.certifications : []),
+            workExperience: mergeUniqueEntries(existing.workExperience, Array.isArray(payload.workExperience) ? payload.workExperience : []),
+            education: mergeUniqueEntries(existing.education, Array.isArray(payload.education) ? payload.education : [])
           };
 
           fs.writeFile(DATA_FILE, JSON.stringify(details, null, 2), "utf8", error => {
