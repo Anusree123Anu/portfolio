@@ -29,6 +29,64 @@ function sendJson(response, status, payload) {
   response.end(body);
 }
 
+async function readStoredResumeDetails() {
+  const token = process.env.GITHUB_TOKEN;
+  const owner = process.env.GITHUB_OWNER;
+  const repo = process.env.GITHUB_REPO;
+
+  if (token && owner && repo) {
+    try {
+      const branch = process.env.GITHUB_BRANCH || "main";
+      const response = await fetch(
+        `https://api.github.com/repos/${owner}/${repo}/contents/resume-details.json?ref=${encodeURIComponent(branch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "Portfolio-Backend" } }
+      );
+      if (response.ok) {
+        const payload = await response.json();
+        const content = Buffer.from(payload.content || "", "base64").toString("utf8");
+        return JSON.parse(content);
+      }
+    } catch {}
+  }
+
+  try {
+    return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+  } catch {
+    return { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+  }
+}
+
+async function writeStoredResumeDetails(details) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(details, null, 2), "utf8");
+
+  const token = process.env.GITHUB_TOKEN;
+  const owner = process.env.GITHUB_OWNER;
+  const repo = process.env.GITHUB_REPO;
+  if (!token || !owner || !repo) return;
+
+  const branch = process.env.GITHUB_BRANCH || "main";
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/resume-details.json`;
+  let sha;
+
+  try {
+    const currentResponse = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "Portfolio-Backend" }
+    });
+    if (currentResponse.ok) sha = (await currentResponse.json()).sha;
+
+    await fetch(apiUrl, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "Portfolio-Backend" },
+      body: JSON.stringify({
+        message: "Update resume details",
+        content: Buffer.from(JSON.stringify(details, null, 2), "utf8").toString("base64"),
+        branch,
+        ...(sha ? { sha } : {})
+      })
+    });
+  } catch {}
+}
+
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
 
@@ -43,18 +101,7 @@ const server = http.createServer((request, response) => {
   }
 
   if (url.pathname === "/api/resume-details" && request.method === "GET") {
-    fs.readFile(DATA_FILE, "utf8", (error, content) => {
-      if (error) {
-        sendJson(response, 200, {});
-        return;
-      }
-
-      try {
-        sendJson(response, 200, JSON.parse(content));
-      } catch {
-        sendJson(response, 200, {});
-      }
-    });
+    readStoredResumeDetails().then(details => sendJson(response, 200, details));
     return;
   }
 
@@ -68,61 +115,39 @@ const server = http.createServer((request, response) => {
       }
     });
 
-    request.on("end", () => {
+    request.on("end", async () => {
       try {
         const payload = JSON.parse(body || "{}");
-        const sections = ["projects", "certifications", "workExperience", "education"];
+        const existing = await readStoredResumeDetails();
 
-        fs.readFile(DATA_FILE, "utf8", (readError, content) => {
-          let existing = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+        const incomingSkills = String(payload.technicalSkills || "").trim();
+        const combinedSkills = [...new Set(
+          [existing.technicalSkills, incomingSkills]
+            .filter(Boolean)
+            .flatMap((value) => String(value).split(/[,;\n]+/))
+            .map((value) => value.trim())
+            .filter(Boolean)
+        )].join(", ");
 
-          if (!readError && content) {
-            try {
-              const parsed = JSON.parse(content);
-              existing = {
-                technicalSkills: String(parsed.technicalSkills || "").trim(),
-                projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-                certifications: Array.isArray(parsed.certifications) ? parsed.certifications : [],
-                workExperience: Array.isArray(parsed.workExperience) ? parsed.workExperience : [],
-                education: Array.isArray(parsed.education) ? parsed.education : []
-              };
-            } catch {
-              existing = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
-            }
-          }
-
-          const incomingSkills = String(payload.technicalSkills || "").trim();
-          const combinedSkills = [...new Set(
-            [existing.technicalSkills, incomingSkills]
-              .filter(Boolean)
-              .flatMap((value) => value.split(/[,;\n]+/))
-              .map((value) => value.trim())
-              .filter(Boolean)
-          )].join(", ");
-
-          const mergeUniqueEntries = (existingEntries, incomingEntries) => {
-            const combined = [...existingEntries, ...incomingEntries];
-            return combined.filter((entry, index) =>
-              combined.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(entry)) === index
+        const mergeUniqueEntries = (existingEntries, incomingEntries) => {
+          const combined = [...(Array.isArray(existingEntries) ? existingEntries : []), ...(Array.isArray(incomingEntries) ? incomingEntries : [])];
+          return combined
+            .filter((entry) => entry && typeof entry === "object" && Object.values(entry).some((value) => String(value || "").trim()))
+            .filter((entry, index, entries) =>
+              entries.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(entry)) === index
             );
-          };
+        };
 
-          const details = {
-            technicalSkills: combinedSkills,
-            projects: mergeUniqueEntries(existing.projects, Array.isArray(payload.projects) ? payload.projects : []),
-            certifications: mergeUniqueEntries(existing.certifications, Array.isArray(payload.certifications) ? payload.certifications : []),
-            workExperience: mergeUniqueEntries(existing.workExperience, Array.isArray(payload.workExperience) ? payload.workExperience : []),
-            education: mergeUniqueEntries(existing.education, Array.isArray(payload.education) ? payload.education : [])
-          };
+        const details = {
+          technicalSkills: combinedSkills,
+          projects: mergeUniqueEntries(existing.projects, payload.projects),
+          certifications: mergeUniqueEntries(existing.certifications, payload.certifications),
+          workExperience: mergeUniqueEntries(existing.workExperience, payload.workExperience),
+          education: mergeUniqueEntries(existing.education, payload.education)
+        };
 
-          fs.writeFile(DATA_FILE, JSON.stringify(details, null, 2), "utf8", error => {
-            if (error) {
-              sendJson(response, 500, { error: "Could not save details" });
-              return;
-            }
-            sendJson(response, 200, { success: true, details });
-          });
-        });
+        await writeStoredResumeDetails(details);
+        sendJson(response, 200, { success: true, details });
       } catch {
         sendJson(response, 400, { error: "Invalid JSON" });
       }
