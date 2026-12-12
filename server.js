@@ -130,6 +130,75 @@ const server = http.createServer((request, response) => {
     return;
   }
 
+  if (url.pathname === "/api/contact" && request.method === "POST") {
+    let body = "";
+
+    request.on("data", chunk => {
+      body += chunk;
+      if (body.length > 100000) request.destroy();
+    });
+
+    request.on("end", async () => {
+      try {
+        const payload = JSON.parse(body || "{}");
+        const name = String(payload.name || "Website Visitor").trim();
+        const subject = String(payload.subject || "Portfolio contact message").trim();
+        const message = String(payload.message || "").trim();
+
+        if (!message) {
+          sendJson(response, 400, { error: "Message is required" });
+          return;
+        }
+
+        const recipient = process.env.CONTACT_TO || "anusreekarottel@gmail.com";
+
+        if (process.env.RESEND_API_KEY) {
+          const emailResponse = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              from: process.env.CONTACT_FROM || "Portfolio Contact <onboarding@resend.dev>",
+              to: [recipient],
+              subject: `${subject} — ${name}`,
+              text: `Name: ${name}\nSubject: ${subject}\n\nMessage:\n${message}`
+            })
+          });
+
+          if (!emailResponse.ok) {
+            const errorText = await emailResponse.text();
+            sendJson(response, 502, { error: "Email provider rejected the message", details: errorText });
+            return;
+          }
+
+          sendJson(response, 200, { success: true });
+          return;
+        }
+
+        const formspreeResponse = await fetch(process.env.FORMSPREE_ENDPOINT || "https://formspree.io/f/mbglrgkz", {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, subject, message, recipient })
+        });
+
+        if (!formspreeResponse.ok) {
+          sendJson(response, 502, { error: "Email delivery service rejected the message" });
+          return;
+        }
+
+        sendJson(response, 200, { success: true });
+      } catch (error) {
+        sendJson(response, 400, { error: "Invalid contact submission" });
+      }
+    });
+    return;
+  }
+
   if (request.method !== "GET") {
     sendJson(response, 405, { error: "Method not allowed" });
     return;
