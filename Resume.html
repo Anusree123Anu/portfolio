@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="portfolio-api-url" content="" />
 
-    <title>Resume – Anusree P Nair</title>
+    <title>Resume â€“ Anusree P Nair</title>
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
@@ -920,7 +921,7 @@
                 },
                 {
                     id: "itdept",
-                    title: "Government Engineering College Idukki – IT Department Website",
+                    title: "Government Engineering College Idukki â€“ IT Department Website",
                     meta: "Team Leader | Team of 5",
                     techLine: "Tech: HTML, CSS, JavaScript | Deployed: Netlify | Live Demo: anusree-itdepartment.netlify.app",
                     domainWeights: { frontend: 4, fullstack: 2, swe: 2, agile: 3, backend: 0, db: 0, cyber: 0, ai: 0, data: 0, qa: 1 },
@@ -942,9 +943,9 @@
             ],
             certifications: [
                 {
-                    title: "Junior Software Developer – NSQF Level 4",
+                    title: "Junior Software Developer â€“ NSQF Level 4",
                     org: "IT-ITeS Sector Skills Council (IT-ITeS SSC), NSDC / Skill India",
-                    note: "National Occupational Standard aligned certification — 2023"
+                    note: "National Occupational Standard aligned certification â€” 2023"
                 }
             ],
             experience: [
@@ -994,12 +995,12 @@
             education: [
                 {
                     degree: "Bachelor of Technology, Information Technology",
-                    period: "2023 – 2027 (Expected April/May 2027)",
+                    period: "2023 â€“ 2027 (Expected April/May 2027)",
                     details: "Government Engineering College, Idukki | CGPA: 6.82"
                 },
                 {
                     degree: "Higher Secondary Education",
-                    institution: "Devi Vilasom Vocational HSS – 97%",
+                    institution: "Devi Vilasom Vocational HSS â€“ 97%",
                     period: "2021 - 2023"
                 }
             ]
@@ -1865,7 +1866,7 @@
 
         async function loadSavedDetails() {
             try {
-                const response = await fetch("/api/resume-details");
+                const response = await fetch(resumeApiUrl());
                 if (!response.ok) throw new Error("Load failed");
                 const saved = await response.json();
 
@@ -1969,7 +1970,7 @@
             detailsStatus.classList.remove("error");
 
             try {
-                const response = await fetch("/api/resume-details", {
+                const response = await fetch(resumeApiUrl(), {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(details)
@@ -2051,6 +2052,12 @@
             }
 
             return categorized;
+        }
+
+        const RESUME_API_URL = (document.querySelector('meta[name="portfolio-api-url"]')?.content || "").replace(/\/$/, "");
+
+        function resumeApiUrl() {
+            return `${RESUME_API_URL}/api/resume-details`;
         }
 
         loadSavedDetails();

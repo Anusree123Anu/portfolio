@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: anusree-portfolio-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/resume-details
+    envVars:
+      - key: NODE_VERSION
+        value: 20
