@@ -1977,6 +1977,11 @@
             try {
                 const localDetails = readLocalResumeDetails();
                 resumeDetails = mergeSavedResumeDetails(localDetails, resumeDetails);
+
+                if (!resumeDetails || typeof resumeDetails !== "object") {
+                    resumeDetails = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+                }
+
                 storeLocalResumeDetails(resumeDetails);
 
                 const { html, analysis, data } = renderResumeHtml(jdText);
@@ -2066,6 +2071,13 @@
             document.body.removeChild(link);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
+
+        function splitDetailLines(value) {
+            return String(value || "")
+                .split(/(?:\r?\n|[;•])/)
+                .map((line) => line.trim())
+                .filter(Boolean);
+        }
 
         function splitAdditionalSkills(value) {
             return String(value || "")
