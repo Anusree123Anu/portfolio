@@ -1974,19 +1974,28 @@
 
             jdError.classList.remove("visible");
 
-            resumeDetails = mergeSavedResumeDetails(readLocalResumeDetails(), resumeDetails);
-            storeLocalResumeDetails(resumeDetails);
-            const { html, analysis, data } = renderResumeHtml(jdText);
-            lastGeneratedData = data;
-            generatedResumeEl.innerHTML = html;
+            try {
+                const localDetails = readLocalResumeDetails();
+                resumeDetails = mergeSavedResumeDetails(localDetails, resumeDetails);
+                storeLocalResumeDetails(resumeDetails);
 
-            const matchedText = analysis.matchedSkills.length > 0
-                ? analysis.matchedSkills.slice(0, 8).join(", ")
-                : "Software Development Fundamentals";
+                const { html, analysis, data } = renderResumeHtml(jdText);
+                lastGeneratedData = data;
+                generatedResumeEl.innerHTML = html;
 
-            alignmentBanner.innerHTML = `<strong>Aligned Role:</strong> ${escapeHtml(analysis.targetRole)} &nbsp;|&nbsp; <strong>Matched JD Skills:</strong> ${escapeHtml(matchedText)}`;
-            alignmentBanner.classList.add("visible");
-            return true;
+                const matchedText = analysis.matchedSkills.length > 0
+                    ? analysis.matchedSkills.slice(0, 8).join(", ")
+                    : "Software Development Fundamentals";
+
+                alignmentBanner.innerHTML = `<strong>Aligned Role:</strong> ${escapeHtml(analysis.targetRole)} &nbsp;|&nbsp; <strong>Matched JD Skills:</strong> ${escapeHtml(matchedText)}`;
+                alignmentBanner.classList.add("visible");
+                return true;
+            } catch (error) {
+                console.error("Resume generation failed:", error);
+                jdError.textContent = "The resume could not be generated. Please refresh the page and try again.";
+                jdError.classList.add("visible");
+                return false;
+            }
         }
 
         document.getElementById("generateBtn").addEventListener("click", handleGenerate);
