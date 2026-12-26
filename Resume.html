@@ -5,8 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="portfolio-api-url" content="https://anusree-portfolio-backend.onrender.com" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230b0f0c%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-size=%2232%22 fill=%22%2330b457%22>A</text></svg>" />
 
-    <title>Resume â€“ Anusree P Nair</title>
+    <title>Resume - Anusree P Nair</title>
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
@@ -921,7 +922,7 @@
                 },
                 {
                     id: "itdept",
-                    title: "Government Engineering College Idukki â€“ IT Department Website",
+                    title: "Government Engineering College Idukki - IT Department Website",
                     meta: "Team Leader | Team of 5",
                     techLine: "Tech: HTML, CSS, JavaScript | Deployed: Netlify | Live Demo: anusree-itdepartment.netlify.app",
                     domainWeights: { frontend: 4, fullstack: 2, swe: 2, agile: 3, backend: 0, db: 0, cyber: 0, ai: 0, data: 0, qa: 1 },
@@ -943,9 +944,9 @@
             ],
             certifications: [
                 {
-                    title: "Junior Software Developer â€“ NSQF Level 4",
+                    title: "Junior Software Developer - NSQF Level 4",
                     org: "IT-ITeS Sector Skills Council (IT-ITeS SSC), NSDC / Skill India",
-                    note: "National Occupational Standard aligned certification â€” 2023"
+                    note: "National Occupational Standard aligned certification - 2023"
                 }
             ],
             experience: [
@@ -995,12 +996,12 @@
             education: [
                 {
                     degree: "Bachelor of Technology, Information Technology",
-                    period: "2023 â€“ 2027 (Expected April/May 2027)",
+                    period: "2023 - 2027 (Expected April/May 2027)",
                     details: "Government Engineering College, Idukki | CGPA: 6.82"
                 },
                 {
                     degree: "Higher Secondary Education",
-                    institution: "Devi Vilasom Vocational HSS â€“ 97%",
+                    institution: "Devi Vilasom Vocational HSS - 97%",
                     period: "2021 - 2023"
                 }
             ]
@@ -1920,15 +1921,18 @@
                     addEntry(section);
                 }
             } catch (error) {
-                resumeDetails = readLocalResumeDetails();
-                if (!resumeDetails) resumeDetails = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+                try {
+                    const response = await fetch(resumeStaticUrl(), { cache: "no-store" });
+                    if (!response.ok) throw new Error("Static details load failed");
+                    const saved = await response.json();
+                    resumeDetails = mergeSavedResumeDetails(readLocalResumeDetails(), saved);
+                } catch {
+                    resumeDetails = readLocalResumeDetails();
+                    if (!resumeDetails) resumeDetails = { technicalSkills: "", projects: [], certifications: [], workExperience: [], education: [] };
+                }
+
                 storeLocalResumeDetails(resumeDetails);
-                technicalSkillsField.value = "";
-                ["projects", "certifications", "workExperience", "education"]
-                    .forEach((section) => {
-                        entryContainers[section].innerHTML = "";
-                        addEntry(section);
-                    });
+                resetDetailsForm();
             }
         }
 
@@ -2045,7 +2049,11 @@
                 addDetailsBtn.textContent = "Added!";
                 setTimeout(() => { addDetailsBtn.textContent = "Add Details"; }, 2000);
             } catch (error) {
-                detailsStatus.textContent = "Could not save details. Make sure the backend server is running.";
+                const localDetails = mergeSavedResumeDetails(readLocalResumeDetails(), details);
+                storeLocalResumeDetails(localDetails);
+                resetDetailsForm();
+                refreshGeneratedResume(localDetails);
+                detailsStatus.textContent = "Backend unavailable. Details were saved in this browser.";
                 detailsStatus.classList.add("error");
                 addDetailsBtn.textContent = "Add Details";
             } finally {
@@ -2123,7 +2131,17 @@
         const RESUME_API_URL = (document.querySelector('meta[name="portfolio-api-url"]')?.content || "").replace(/\/$/, "");
 
         function resumeApiUrl() {
+            if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+                return `${window.location.origin}/api/resume-details`;
+            }
             return `${RESUME_API_URL}/api/resume-details`;
+        }
+
+        function resumeStaticUrl() {
+            if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+                return `${window.location.origin}/resume-details.json`;
+            }
+            return new URL("resume-details.json", window.location.href).href;
         }
 
         loadSavedDetails();
