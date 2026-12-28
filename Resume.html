@@ -812,7 +812,7 @@
 
     <script>
         /* ============================================================
-           VERIFIED PROFILE DATA POOL (FROM RESUME 1.PDF & PORTFOLIO)
+           VERIFIED PROFILE DATA POOL (FROM CURRENT RESUME & PORTFOLIO)
            ============================================================ */
 
         const BASE_PROFILE = {
@@ -847,7 +847,8 @@
                     { label: "GitHub Pages", aliases: ["github pages", "deploy", "deployment", "hosting"] },
                     { label: "Netlify", aliases: ["netlify", "deploy", "deployment", "hosting"] },
                     { label: "Kali Linux (Linux)", aliases: ["kali", "linux", "unix", "bash", "shell", "security"] },
-                    { label: "OpenCV", aliases: ["opencv", "computer vision", "image processing", "vision"], optional: true }
+                    { label: "OpenCV", aliases: ["opencv", "computer vision", "image processing", "vision"], optional: true },
+                    { label: "Cloud Computing", aliases: ["cloud", "cloud computing", "cloud services"], optional: true }
                 ],
                 coreConcepts: [
                     { label: "Object-Oriented Programming (OOP)", aliases: ["oop", "object-oriented", "object oriented", "class", "modular"] },
@@ -860,6 +861,9 @@
                 softSkills: [
                     { label: "Team Leadership", aliases: ["lead", "leader", "leadership", "coordinate", "ownership", "mentor"] },
                     { label: "Communication", aliases: ["communication", "communicate", "stakeholder", "documentation", "present"] },
+                    { label: "Public Speaking & Presentation", aliases: ["public speaking", "speaking", "presentation", "presenter"] },
+                    { label: "Event Anchoring", aliases: ["anchor", "anchoring", "event hosting", "host"] },
+                    { label: "Explaining Technical Concepts", aliases: ["explain", "explaining", "technical concepts", "technical communication"] },
                     { label: "Team Collaboration", aliases: ["collaborate", "collaboration", "collaborative", "team", "cross-functional", "teamwork", "agile"] },
                     { label: "Problem-Solving", aliases: ["problem", "analytical", "debug", "troubleshoot", "critical thinking"] }
                 ],
@@ -895,7 +899,7 @@
                         },
                         {
                             themes: ["agile", "swe", "qa"],
-                            text: "Led a 5-member team: ran sprint planning, allocated tasks, validated edge-case schedule conflicts, and integrated frontend and backend components."
+                            text: "Led a 5-member team through sprint planning and task allocation, then explained the implementation of each developed module."
                         }
                     ]
                 },
@@ -951,6 +955,23 @@
             ],
             experience: [
                 {
+                    id: "cloud",
+                    role: "Cloud Computing Intern",
+                    company: "Next Gen EduTantr (Online)",
+                    period: "Sep 2026 - Dec 2026 (3 Months)",
+                    domainWeights: { cloud: 5, swe: 2, data: 2, agile: 2, backend: 1, fullstack: 1, cyber: 0, ai: 0, qa: 1 },
+                    bulletPool: [
+                        {
+                            themes: ["cloud", "swe"],
+                            text: "Gained practical, industry-relevant experience by actively participating in assigned tasks during a remote cloud computing internship."
+                        },
+                        {
+                            themes: ["cloud", "agile", "swe"],
+                            text: "Strengthened analytical and problem-solving skills, teamwork, and understanding of professional practices."
+                        }
+                    ]
+                },
+                {
                     id: "ai",
                     role: "Artificial Intelligence Intern",
                     company: "NoviTech R&D Private Limited",
@@ -993,6 +1014,28 @@
                     ]
                 }
             ],
+            leadership: [
+                {
+                    title: "Event Anchor - Callisto",
+                    meta: "2023",
+                    bullets: ["Anchored the week-long Callisto space program throughout the event."]
+                },
+                {
+                    title: "Seminar Presenter",
+                    meta: "Seventh semester",
+                    bullets: ["Presented a review on cybersecurity in satellite communication systems, covering threats, challenges, AI-based threat detection, encryption, and quantum cryptography."]
+                },
+                {
+                    title: "Volunteer - Stellerio College Space Club",
+                    meta: "First year of B.Tech",
+                    bullets: ["Volunteered with the college space club."]
+                },
+                {
+                    title: "National Service Scheme Volunteer",
+                    meta: "Higher Secondary - Devi Vilasom VHSS",
+                    bullets: ["Volunteered with the National Service Scheme during Higher Secondary."]
+                }
+            ],
             education: [
                 {
                     degree: "Bachelor of Technology, Information Technology",
@@ -1021,7 +1064,8 @@
             cyber: ["cyber", "cybersecurity", "security", "kali", "linux", "threat", "threats", "vulnerability", "mitigation", "soc", "infosec", "network", "access control", "rbac"],
             agile: ["agile", "scrum", "sprint", "sprints", "team", "lead", "leadership", "collaborate", "collaboration", "cross-functional", "git", "github"],
             qa: ["test", "testing", "qa", "quality", "debug", "debugging", "troubleshoot", "validation", "maintainable", "clean code"],
-            swe: ["software", "engineer", "developer", "associate", "oop", "object-oriented", "sdlc", "programming", "python", "java", "c"]
+            swe: ["software", "engineer", "developer", "associate", "oop", "object-oriented", "sdlc", "programming", "python", "java", "c"],
+            cloud: ["cloud", "cloud computing", "cloud services", "cloud platform"]
         };
 
         const KNOWN_ROLE_PHRASES = [
@@ -1060,7 +1104,8 @@
             cyber: "Cybersecurity & Linux",
             agile: "Agile & Team Leadership",
             qa: "Software Quality & Testing",
-            swe: "Software Development"
+            swe: "Software Development",
+            cloud: "Cloud Computing"
         };
 
         function escapeHtml(text) {
@@ -1109,7 +1154,8 @@
                 cyber: "Cybersecurity Analyst",
                 qa: "Software & QA Engineer",
                 agile: "Associate Software Engineer",
-                swe: "Associate Software Engineer"
+                swe: "Associate Software Engineer",
+                cloud: "Cloud Computing Associate"
             };
             return fallbackRoles[primary] || "Associate Software Engineer";
         }
@@ -1205,6 +1251,9 @@
             } else if (primary === "backend" || primary === "db" || primary === "fullstack") {
                 experienceClause = `with hands-on experience building full-stack and backend web applications using ${skillsPhrase}.`;
                 domainClause = "Strong foundation in database design, role-based authentication, Object-Oriented Programming, SDLC, Agile methodology and Git/GitHub. Led a 5-member team in delivering a full-stack timetable generation system with Node.js and MongoDB.";
+            } else if (primary === "cloud") {
+                experienceClause = `with hands-on exposure to cloud computing and practical experience applying ${skillsPhrase}.`;
+                domainClause = "Strong foundation in problem-solving, teamwork, professional practices, Object-Oriented Programming and SDLC, with additional internship experience in AI/ML and cybersecurity.";
             }
 
             return `Final-year B.Tech Information Technology student at Government Engineering College, Idukki (expected graduation April/May 2027), ${experienceClause} ${domainClause} Seeking ${articleFor(analysis.targetRole)} ${analysis.targetRole} role to deliver clean, reliable, requirement-aligned software. Available to join from June 2027.`;
@@ -1283,6 +1332,7 @@
 
             let certifications = BASE_PROFILE.certifications;
             let education = BASE_PROFILE.education;
+            const leadership = BASE_PROFILE.leadership;
 
             if (resumeDetails) {
                 if (resumeDetails.technicalSkills) {
@@ -1381,6 +1431,7 @@
                 projects,
                 certifications,
                 experience,
+                leadership,
                 education,
                 analysis
             };
@@ -1445,6 +1496,16 @@
                 </div>
             `).join("");
 
+            const leadershipHtml = data.leadership.map((entry) => `
+                <div class="rs-entry">
+                    <div class="rs-entry-head">
+                        <span class="rs-entry-title">${escapeHtml(entry.title)}</span>
+                        <span class="rs-entry-meta">${escapeHtml(entry.meta)}</span>
+                    </div>
+                    <ul class="rs-bullets">${entry.bullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>
+                </div>
+            `).join("");
+
             return `
                 <div class="resume-sheet" id="resumeSheet">
                     <div class="rs-header">
@@ -1478,6 +1539,11 @@
                     <div class="rs-section">
                         <div class="rs-section-title">WORK EXPERIENCE</div>
                         ${experienceHtml}
+                    </div>
+
+                    <div class="rs-section">
+                        <div class="rs-section-title">LEADERSHIP &amp; COMMUNITY</div>
+                        ${leadershipHtml}
                     </div>
 
                     <div class="rs-section">
@@ -1719,7 +1785,16 @@
                 y -= 3;
             }
 
-            // 7. Education
+            // 7. Leadership and community
+            drawSectionHeading("LEADERSHIP & COMMUNITY");
+            for (const entry of data.leadership) {
+                drawSplitHeader(entry.title, "", entry.meta, 9.0, 11.2);
+                for (const bullet of entry.bullets) {
+                    drawBullet(bullet, 8.7, 11.2);
+                }
+            }
+
+            // 8. Education
             drawSectionHeading("EDUCATION");
             const edu = data.education;
             for (const eduEntry of edu) {
